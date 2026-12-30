@@ -4,7 +4,7 @@ v1.1.12
 Unreleased
 - [추가/즐겨찾기] 기존 Scenario Part 선택창과 일괄 설정의 모든 Def 항목에 즐겨찾기 별표 및 즐겨찾기만 보기 필터 추가. Def 형식·PackageId·DefName 키를 ModSettings에 저장.
 - [개선/UI] 아이템·동물·연구·사건·퀘스트 선택 목록을 반응형 아이콘 타일 그리드로 변경. 타일 클릭으로 선택하며 별표와 수량 입력은 별도 컨트롤로 분리.
-- [개선/Framework] ModCategoryTreeDrawer에 항목 타일 그리드 옵션을 추가하고 기존 행 목록 기본 동작은 유지.
+- [개선/Framework] ModCategoryTreeDrawer의 기존 바이너리 Draw 시그니처를 유지하면서 반응형 타일 그리드 오버로드 사용.
 
 v1.1.7
 - [빌드] Release 컴파일 결과로 생성된 Lilly.ScenarioEditorBulkSetup.dll 갱신

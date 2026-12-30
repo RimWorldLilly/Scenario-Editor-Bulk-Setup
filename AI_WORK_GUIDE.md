@@ -54,7 +54,7 @@ Reference source: https://github.com/RimWorldLilly/RimWorldLib/tree/main/Assembl
 
 ## Framework integration
 
-Use `Lilly.Framework.UI.ModCategoryTreeDrawer` and `ModCategoryTreeState` for the common mod / category / item picker. Pass `itemGridMinCellWidth` to render a responsive icon tile grid. The host owns its item/category lists, selected Def keys, transient per-tab state, favorites, and Scenario Part mutations. Favorites use `ScenarioEditorBulkSetupSettings` and are not written into Scenario save data.
+Use `Lilly.Framework.UI.ModCategoryTreeDrawer` and `ModCategoryTreeState` for the common mod / category / item picker. Pass `itemGridMinCellWidth` to render a responsive icon tile grid through the new overload. Framework preserves the original `Draw(...)` method signature for binary compatibility with older consumers. The host owns its item/category lists, selected Def keys, transient per-tab state, favorites, and Scenario Part mutations. Favorites use `ScenarioEditorBulkSetupSettings` and are not written into Scenario save data.
 
 Use `Lilly.Framework.Core.DefIdentity.GetKey` for stable PackageId|DefName selection keys and `DefSelectionUtility.GetModGroupKey` / `GetModGroupLabel` for source-mod grouping. Keep source `List` instances stable while drawing; call `InvalidateDataCache()` after mutating a reused list.
 
