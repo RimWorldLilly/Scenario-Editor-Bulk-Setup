@@ -47,6 +47,19 @@ namespace Lilly.ScenarioEditorBulkSetup
             new Dictionary<string, ModCategoryTreeItem<Def>>(StringComparer.Ordinal);
         public Dictionary<string, ModCategoryTreeNode> CategoryLookup =
             new Dictionary<string, ModCategoryTreeNode>(StringComparer.Ordinal);
+        public List<ModCategoryTreeItem<Def>> FavoriteItems = new List<ModCategoryTreeItem<Def>>();
+        public int FavoriteRevision = -1;
+
+        public List<ModCategoryTreeItem<Def>> GetFavoriteItems()
+        {
+            int revision = ScenarioEditorBulkSetupMod.Instance?.Settings?.FavoriteRevision ?? 0;
+            if (FavoriteRevision != revision)
+            {
+                FavoriteItems = Items.Where(item => ScenarioEditorBulkSetupMod.IsFavorite(item.Value)).ToList();
+                FavoriteRevision = revision;
+            }
+            return FavoriteItems;
+        }
 
         public void BuildLookups()
         {
@@ -109,6 +122,7 @@ namespace Lilly.ScenarioEditorBulkSetup
         private QuestRegistrationMode questMode = QuestRegistrationMode.Create;
         private int bulkStackCount = 10;
         private string bulkStackCountBuffer = "10";
+        private bool favoritesOnly;
 
         public ScenarioBulkSetupWindow(Scenario scenario)
         {
@@ -144,11 +158,13 @@ namespace Lilly.ScenarioEditorBulkSetup
             ModCategoryTreeDrawer.DrawSearchAndFilter(
                 new Rect(inRect.x, controlsY, ModCategoryTreeDrawer.SearchAndFilterPreferredWidth, SearchHeight),
                 state);
-            DrawTabOptions(new Rect(
+            Rect favoriteFilterRect = new Rect(
                 inRect.x + ModCategoryTreeDrawer.SearchAndFilterPreferredWidth + 12f,
-                controlsY,
-                Mathf.Max(0f, inRect.width - ModCategoryTreeDrawer.SearchAndFilterPreferredWidth - 12f),
-                SearchHeight));
+                controlsY, 150f, SearchHeight);
+            DrawFavoriteFilterButton(favoriteFilterRect, state);
+            DrawTabOptions(new Rect(
+                favoriteFilterRect.xMax + 8f, controlsY,
+                Mathf.Max(0f, inRect.xMax - favoriteFilterRect.xMax - 8f), SearchHeight));
 
             float contentY = controlsY + SearchHeight + 7f;
             float footerY = inRect.yMax - FooterHeight;
@@ -163,7 +179,7 @@ namespace Lilly.ScenarioEditorBulkSetup
 
             ModCategoryTreeDrawer.Draw(
                 contentRect,
-                data.Items,
+                favoritesOnly ? data.GetFavoriteItems() : data.Items,
                 data.Categories,
                 selection,
                 state,
@@ -174,17 +190,31 @@ namespace Lilly.ScenarioEditorBulkSetup
                     else selection.Remove(item.Key);
                 },
                 drawItem: DrawItemRow,
-                itemRowHeight: 30f,
+                itemRowHeight: 144f,
                 drawItemHeader: DrawItemHeader,
                 showModColumn: true,
                 showBulkActions: true,
-                showMissingItems: false);
+                showMissingItems: false,
+                itemGridMinCellWidth: 116f);
 
             DrawFooter(new Rect(inRect.x, footerY, inRect.width, FooterHeight));
         }
 
-        private void DrawTabs(Rect rect)
+        private void DrawFavoriteFilterButton(Rect rect, ModCategoryTreeState state)
         {
+            string label = favoritesOnly
+                ? "SEBS_ShowAllItems".Translate().ToString()
+                : "SEBS_FavoritesOnly".Translate().ToString();
+            if (Widgets.ButtonText(rect, label, true, true, true, null))
+            {
+                favoritesOnly = !favoritesOnly;
+                state.ResetNavigation();
+            }
+            TooltipHandler.TipRegion(rect, label);
+        }
+
+        private void DrawTabs(Rect rect)
+        {}
             ScenarioBulkTab[] tabs = (ScenarioBulkTab[])Enum.GetValues(typeof(ScenarioBulkTab));
             float tabWidth = rect.width / tabs.Length;
 
@@ -283,14 +313,8 @@ namespace Lilly.ScenarioEditorBulkSetup
 
         private void DrawItemHeader(Rect rect)
         {
-            Widgets.Label(new Rect(rect.x + 4f, rect.y, rect.width - 78f, rect.height),
+            Widgets.Label(new Rect(rect.x + 4f, rect.y, rect.width - 8f, rect.height),
                 "SEBS_ItemHeader".Translate());
-
-            if (HasQuantityColumn(activeTab))
-            {
-                Rect countRect = new Rect(rect.xMax - 72f, rect.y, 68f, rect.height);
-                Widgets.Label(countRect, "SEBS_CountHeader".Translate());
-            }
         }
 
         private void DrawItemRow(
@@ -299,39 +323,53 @@ namespace Lilly.ScenarioEditorBulkSetup
             bool isSelected,
             Action<bool> setSelected)
         {
-            bool nextSelected = isSelected;
-            float checkboxY = rect.y + Mathf.Max(0f, (rect.height - 24f) * 0.5f);
-            Widgets.Checkbox(new Vector2(rect.x + 4f, checkboxY), ref nextSelected);
-            if (nextSelected != isSelected)
-                setSelected(nextSelected);
+            if (isSelected) Widgets.DrawHighlightSelected(rect);
+            else Widgets.DrawMenuSection(rect);
+
+            ScenarioDefTileUtility.DrawFavoriteButton(
+                new Rect(rect.xMax - 22f, rect.y + 2f, 20f, 20f), item.Value);
+
+            float iconSize = Mathf.Min(58f, rect.width - 12f);
+            Rect iconRect = new Rect(rect.x + (rect.width - iconSize) * 0.5f,
+                rect.y + 18f, iconSize, iconSize);
+            ScenarioDefTileUtility.DrawIcon(iconRect, item.Value);
 
             bool hasCount = TryGetCountTarget(item.Value, out int maximum);
-            float countWidth = hasCount ? 72f : 0f;
-            Rect labelRect = new Rect(
-                rect.x + 34f,
-                rect.y + 2f,
-                Mathf.Max(0f, rect.width - 42f - countWidth),
-                rect.height - 4f);
-            Widgets.Label(labelRect, Text.ClampTextWithEllipsis(labelRect, item.Label));
+            float labelBottom = hasCount ? rect.yMax - 28f : rect.yMax - 3f;
+            Rect labelRect = new Rect(rect.x + 4f, rect.y + 78f,
+                Mathf.Max(0f, rect.width - 8f),
+                Mathf.Max(0f, labelBottom - rect.y - 80f));
+            GameFont oldFont = Text.Font;
+            TextAnchor oldAnchor = Text.Anchor;
+            bool oldWordWrap = Text.WordWrap;
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Text.WordWrap = true;
+            Widgets.Label(labelRect, item.Label);
+            Text.WordWrap = oldWordWrap;
+            Text.Anchor = oldAnchor;
+            Text.Font = oldFont;
 
             if (hasCount)
             {
                 string countKey = GetCountKey(activeTab, item.Key);
                 int value = GetItemCount(activeTab, item.Key);
                 string buffer = GetItemCountBuffer(countKey, value);
-                Rect countRect = new Rect(rect.xMax - countWidth - 2f, rect.y + 3f, countWidth, rect.height - 6f);
-                Widgets.TextFieldNumeric<int>(
-                    countRect,
-                    ref value,
-                    ref buffer,
-                    1f,
-                    Mathf.Max(1f, maximum));
+                Rect countRect = new Rect(rect.x + 3f, rect.yMax - 25f,
+                    Mathf.Max(0f, rect.width - 6f), 22f);
+                Widgets.TextFieldNumeric<int>(countRect, ref value, ref buffer, 1f, Mathf.Max(1f, maximum));
                 itemCounts[countKey] = Mathf.Clamp(value, 1, maximum);
                 itemCountBuffers[countKey] = buffer;
             }
 
-            string tooltip = item.Label + "\n" + item.Key + "\n" + item.ModLabel;
-            TooltipHandler.TipRegion(rect, tooltip);
+            float clickBottom = hasCount ? rect.yMax - 27f : rect.yMax;
+            Rect clickRect = new Rect(rect.x + 1f, rect.y + 22f,
+                Mathf.Max(0f, rect.width - 24f),
+                Mathf.Max(0f, clickBottom - rect.y - 22f));
+            if (Widgets.ButtonInvisible(clickRect))
+                setSelected(!isSelected);
+
+            TooltipHandler.TipRegion(rect, item.Label + "\n" + item.Key + "\n" + item.ModLabel);
         }
 
         private void DrawFooter(Rect rect)
@@ -804,6 +842,8 @@ namespace Lilly.ScenarioEditorBulkSetup
             {
                 if (!data.ItemLookup.TryGetValue(key, out ModCategoryTreeItem<Def> item))
                     continue;
+                if (favoritesOnly && !ScenarioEditorBulkSetupMod.IsFavorite(item.Value))
+                    continue;
                 if (!string.IsNullOrWhiteSpace(search)
                     && !MatchesItemSearch(item, search, data.CategoryLookup))
                     continue;
@@ -838,6 +878,8 @@ namespace Lilly.ScenarioEditorBulkSetup
 
             string search = (state.SearchText ?? string.Empty).Trim();
             IEnumerable<ModCategoryTreeItem<Def>> query = data.Items;
+            if (favoritesOnly)
+                query = query.Where(item => ScenarioEditorBulkSetupMod.IsFavorite(item.Value));
 
             if (!string.IsNullOrWhiteSpace(search))
                 query = query.Where(item => MatchesItemSearch(item, search, nodes));

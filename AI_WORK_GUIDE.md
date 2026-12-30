@@ -21,7 +21,8 @@ The attached `ScenarioEditorUIOverhaul.dll` was inspected as a behavior referenc
 
 ## Current implementation
 
-- `Source/ScenarioEditorBulkSetupMod.cs`: Harmony initialization.
+- `Source/ScenarioEditorBulkSetupMod.cs`: Harmony initialization and favorite settings access.
+- `Source/ScenarioEditorBulkSetupSettings.cs`: persistent Def favorites stored through ModSettings and shared icon tile helpers.
 - `Source/Patches/Page_ScenarioEditorPatch.cs`: inserts the Bulk Setup entry while retaining vanilla Add Part entries.
 - `Source/UI/ScenarioBulkSetupWindow.cs`: separate six-tab batch registration window.
 - `Source/UI/ScenarioPartDefPickerWindow.cs`: reusable Framework-backed single-Def picker used from existing Scenario Part edit rows.
@@ -53,7 +54,7 @@ Reference source: https://github.com/RimWorldLilly/RimWorldLib/tree/main/Assembl
 
 ## Framework integration
 
-Use `Lilly.Framework.UI.ModCategoryTreeDrawer` and `ModCategoryTreeState` for the common mod / category / item picker. The host owns its item/category lists, selected Def keys, transient per-tab state, and Scenario Part mutations.
+Use `Lilly.Framework.UI.ModCategoryTreeDrawer` and `ModCategoryTreeState` for the common mod / category / item picker. Pass `itemGridMinCellWidth` to render a responsive icon tile grid. The host owns its item/category lists, selected Def keys, transient per-tab state, favorites, and Scenario Part mutations. Favorites use `ScenarioEditorBulkSetupSettings` and are not written into Scenario save data.
 
 Use `Lilly.Framework.Core.DefIdentity.GetKey` for stable PackageId|DefName selection keys and `DefSelectionUtility.GetModGroupKey` / `GetModGroupLabel` for source-mod grouping. Keep source `List` instances stable while drawing; call `InvalidateDataCache()` after mutating a reused list.
 
@@ -61,7 +62,9 @@ API details: https://github.com/RimWorldLilly/Lilly-Framework/blob/main/Skills/c
 
 ## Behavioral boundaries
 
-- Register only entries currently visible under the active search, mod, category, and selection-status filters. Hidden selected entries remain selected.
+- Register only entries currently visible under the active search, favorite-only, mod, category, and selection-status filters. Hidden selected entries remain selected.
+- Favorite stars are independent from selection. Toggling a star must not select or register the Def.
+- Render Def choices as icon tiles. The tile itself changes selection; do not add a separate checkbox to the grid.
 - Apply the global stack count only to currently visible selected ThingDefs with `stackLimit > 1`; clamp each value to that Def's stack limit.
 - Per-entry counts remain independently editable.
 - Respect `ScenPartDef.maxUses` and `CanCoexistWith`; do not remove or overwrite pre-existing Scenario Parts.

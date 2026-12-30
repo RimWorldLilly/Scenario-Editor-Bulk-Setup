@@ -9,6 +9,10 @@
   <SEBS_SelectResearch>Select research</SEBS_SelectResearch>
   <SEBS_SelectIncident>Select an incident</SEBS_SelectIncident>
   <SEBS_SelectQuest>Select a quest</SEBS_SelectQuest>
+  <SEBS_FavoritesOnly>Favorites only</SEBS_FavoritesOnly>
+  <SEBS_ShowAllItems>Show all items</SEBS_ShowAllItems>
+  <SEBS_AddFavorite>Add to favorites</SEBS_AddFavorite>
+  <SEBS_RemoveFavorite>Remove from favorites</SEBS_RemoveFavorite>
   <SEBS_NoScenario>No scenario is currently being edited.</SEBS_NoScenario>
   <SEBS_TabStartingItems>Starting items</SEBS_TabStartingItems>
   <SEBS_TabMapLoot>Map loot</SEBS_TabMapLoot>

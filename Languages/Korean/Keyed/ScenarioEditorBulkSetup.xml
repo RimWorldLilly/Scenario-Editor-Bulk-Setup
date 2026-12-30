@@ -9,6 +9,10 @@
   <SEBS_SelectResearch>연구 선택</SEBS_SelectResearch>
   <SEBS_SelectIncident>사건 선택</SEBS_SelectIncident>
   <SEBS_SelectQuest>퀘스트 선택</SEBS_SelectQuest>
+  <SEBS_FavoritesOnly>즐겨찾기만 보기</SEBS_FavoritesOnly>
+  <SEBS_ShowAllItems>전체 항목 보기</SEBS_ShowAllItems>
+  <SEBS_AddFavorite>즐겨찾기 추가</SEBS_AddFavorite>
+  <SEBS_RemoveFavorite>즐겨찾기 해제</SEBS_RemoveFavorite>
   <SEBS_NoScenario>현재 편집 중인 시나리오가 없습니다.</SEBS_NoScenario>
   <SEBS_TabStartingItems>시작 아이템</SEBS_TabStartingItems>
   <SEBS_TabMapLoot>맵 생성 아이템</SEBS_TabMapLoot>
