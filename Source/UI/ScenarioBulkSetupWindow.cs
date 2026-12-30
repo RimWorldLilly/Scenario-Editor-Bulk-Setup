@@ -214,7 +214,7 @@ namespace Lilly.ScenarioEditorBulkSetup
         }
 
         private void DrawTabs(Rect rect)
-        {}
+        {
             ScenarioBulkTab[] tabs = (ScenarioBulkTab[])Enum.GetValues(typeof(ScenarioBulkTab));
             float tabWidth = rect.width / tabs.Length;
 
