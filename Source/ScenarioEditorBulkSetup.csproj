@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Lilly.ScenarioEditorBulkSetup</AssemblyName>
+    <RootNamespace>Lilly.ScenarioEditorBulkSetup</RootNamespace>
+    <OutputPath>..\Assemblies\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <GameRoot Condition="'$(GameRoot)' == ''">$(MSBuildProjectDirectory)\..\..\..</GameRoot>
+    <RimWorldReferenceRoot Condition="'$(RimWorldReferenceRoot)' == ''">$(GameRoot)</RimWorldReferenceRoot>
+    <AssemblyCSharpPath Condition="'$(AssemblyCSharpPath)' == ''">$(RimWorldReferenceRoot)\Assembly-CSharp.dll</AssemblyCSharpPath>
+    <UnityStubsPath Condition="'$(UnityStubsPath)' == ''">$(RimWorldReferenceRoot)\UnityStubs.dll</UnityStubsPath>
+    <HarmonyPath Condition="'$(HarmonyPath)' == ''">$(RimWorldReferenceRoot)\..\..\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HarmonyPath>
+    <FrameworkAssemblyPath Condition="'$(FrameworkAssemblyPath)' == ''">$(MSBuildProjectDirectory)\..\..\Lilly-Framework\Assemblies\Lilly.Framework.dll</FrameworkAssemblyPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp"><HintPath>$(AssemblyCSharpPath)</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityStubs"><HintPath>$(UnityStubsPath)</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(HarmonyPath)</HintPath><Private>false</Private></Reference>
+    <Reference Include="Lilly.Framework"><HintPath>$(FrameworkAssemblyPath)</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

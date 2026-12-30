@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SEBS_OpenBulkSetup>Bulk setup</SEBS_OpenBulkSetup>
+  <SEBS_NoScenario>No scenario is currently being edited.</SEBS_NoScenario>
+  <SEBS_TabStartingItems>Starting items</SEBS_TabStartingItems>
+  <SEBS_TabMapLoot>Map loot</SEBS_TabMapLoot>
+  <SEBS_TabStartingAnimals>Starting animals</SEBS_TabStartingAnimals>
+  <SEBS_TabStartingResearch>Starting research</SEBS_TabStartingResearch>
+  <SEBS_TabIncidents>Incidents</SEBS_TabIncidents>
+  <SEBS_TabQuests>Quests</SEBS_TabQuests>
+  <SEBS_ItemHeader>Entries</SEBS_ItemHeader>
+  <SEBS_CountHeader>Count</SEBS_CountHeader>
+  <SEBS_Count>Count</SEBS_Count>
+  <SEBS_BulkStackCount>Stack count</SEBS_BulkStackCount>
+  <SEBS_ApplyBulkStackCount>Apply to visible selected</SEBS_ApplyBulkStackCount>
+  <SEBS_RegisterSelected>Register selected</SEBS_RegisterSelected>
+  <SEBS_Close>Close</SEBS_Close>
+  <SEBS_SelectionSummary>Visible selected: {0} / Total selected: {1}</SEBS_SelectionSummary>
+  <SEBS_MapNearStart>Near player start</SEBS_MapNearStart>
+  <SEBS_MapAnywhere>Anywhere</SEBS_MapAnywhere>
+  <SEBS_Create>Create</SEBS_Create>
+  <SEBS_Disable>Disable</SEBS_Disable>
+  <SEBS_BulkCountApplied>Updated the stack count for {0} visible selected entries.</SEBS_BulkCountApplied>
+  <SEBS_NoStackableSelected>No visible selected stackable entries were found.</SEBS_NoStackableSelected>
+  <SEBS_RegisterFailed>Could not access the current scenario's part list.</SEBS_RegisterFailed>
+  <SEBS_RegisterComplete>Registered {0} entries. Skipped by limit: {1}, conflicts: {2}, unavailable: {3}.</SEBS_RegisterComplete>
+  <SEBS_RegisterNothing>No entries were registered. Skipped by limit: {0}, conflicts: {1}, unavailable: {2}.</SEBS_RegisterNothing>
+</LanguageData>

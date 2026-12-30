@@ -1,0 +1,6 @@
+v1.1.2
+- [추가/UI] Scenario Editor Add Part 메뉴에 모드·카테고리별 일괄 설정 진입 추가
+- [추가/UI] 시작 아이템, 맵 생성 아이템, 동물, 연구, 사건, 퀘스트의 Framework 3열 선택 UI 추가
+- [추가/설정] 시작 아이템과 맵 생성 아이템의 항목별 수량 및 표시된 선택 스택 일괄 수량 적용 추가
+- [추가/Scenario] 기존 Scenario Part 생성 API와 데이터 필드를 사용한 일괄 등록 및 maxUses/호환성 검사 추가
+- [문서/빌드] 신규 모드 계획, 작업 가이드, 한영 README, Build.bat 및 GitHub Actions 구성

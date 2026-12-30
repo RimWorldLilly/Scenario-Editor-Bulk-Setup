@@ -1,0 +1,109 @@
+name: Build and commit mod DLL
+
+on:
+  push:
+    branches:
+      - "**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scenario-editor-bulk-setup-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out mod repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Check out RimWorldModBase reference DLLs
+        uses: actions/checkout@v6
+        with:
+          repository: RimWorldLilly/RimWorldModBase
+          ref: master
+          path: .build/RimWorldModBase
+          sparse-checkout: dll
+          persist-credentials: false
+
+      - name: Check out Lilly Framework assembly
+        uses: actions/checkout@v6
+        with:
+          repository: RimWorldLilly/Lilly-Framework
+          ref: main
+          path: .build/Lilly-Framework
+          sparse-checkout: Assemblies
+          persist-credentials: false
+
+      - name: Set up .NET SDK 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Validate references and build mod
+        shell: pwsh
+        run: |
+          $referenceRoot = Join-Path $env:GITHUB_WORKSPACE ".build/RimWorldModBase/dll"
+          $frameworkRoot = Join-Path $env:GITHUB_WORKSPACE ".build/Lilly-Framework/Assemblies"
+          $assemblyCSharp = Join-Path $referenceRoot "Assembly-CSharp.dll"
+          $unityStubs = Join-Path $referenceRoot "UnityStubs.dll"
+          $harmony = Join-Path $referenceRoot "0Harmony.dll"
+          $framework = Join-Path $frameworkRoot "Lilly.Framework.dll"
+          foreach ($file in @($assemblyCSharp, $unityStubs, $harmony, $framework)) {
+            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+              throw "Required reference file was not checked out: $file"
+            }
+          }
+          dotnet build "Source/ScenarioEditorBulkSetup.csproj" --configuration Release --nologo "-p:RimWorldReferenceRoot=$referenceRoot" "-p:AssemblyCSharpPath=$assemblyCSharp" "-p:UnityStubsPath=$unityStubs" "-p:HarmonyPath=$harmony" "-p:FrameworkAssemblyPath=$framework"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path -LiteralPath "Assemblies/Lilly.ScenarioEditorBulkSetup.dll" -PathType Leaf)) {
+            throw "Build succeeded but Assemblies/Lilly.ScenarioEditorBulkSetup.dll was not created."
+          }
+
+      - name: Upload mod DLL artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lilly.ScenarioEditorBulkSetup
+          path: Assemblies/Lilly.ScenarioEditorBulkSetup.dll
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Commit changed DLL and align version
+        if: startsWith(github.ref, 'refs/heads/')
+        shell: pwsh
+        run: |
+          git add -f -- Assemblies/Lilly.ScenarioEditorBulkSetup.dll
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "The built DLL is unchanged; no build commit is needed."
+            exit 0
+          }
+          if ($LASTEXITCODE -ne 1) { throw "Unable to inspect staged DLL changes." }
+          $commitCount = [int](git rev-list --count HEAD) + 1
+          $aboutPath = "About/About.xml"
+          $about = [System.IO.File]::ReadAllText((Join-Path $env:GITHUB_WORKSPACE $aboutPath))
+          $match = [regex]::Match($about, '<modVersion[^>]*>([^<]+)</modVersion>')
+          if (-not $match.Success) { throw "About/About.xml is missing modVersion." }
+          $parts = $match.Groups[1].Value.Split('.')
+          if ($parts.Length -ne 3) { throw "Expected MAJOR.MINOR.PATCH version." }
+          $patch = [Math]::Max(([int]$parts[2]) + 1, $commitCount)
+          $version = '{0}.{1}.{2}' -f $parts[0], $parts[1], $patch
+          $newTag = $match.Value.Substring(0, $match.Value.IndexOf('>') + 1) + $version + '</modVersion>'
+          $about = $about.Replace($match.Value, $newTag)
+          [System.IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE $aboutPath), $about, [System.Text.UTF8Encoding]::new($false))
+          $changelogPath = "CHANGELOG.txt"
+          $changelog = [System.IO.File]::ReadAllText((Join-Path $env:GITHUB_WORKSPACE $changelogPath))
+          $entry = "v$version" + [Environment]::NewLine + "- [빌드] Release 컴파일 결과로 생성된 Lilly.ScenarioEditorBulkSetup.dll 갱신" + [Environment]::NewLine + [Environment]::NewLine
+          [System.IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE $changelogPath), ($entry + $changelog), [System.Text.UTF8Encoding]::new($false))
+          git add -- About/About.xml CHANGELOG.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build: update Scenario Editor Bulk Setup DLL to $version [skip ci]"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git push origin "HEAD:$env:GITHUB_REF_NAME"

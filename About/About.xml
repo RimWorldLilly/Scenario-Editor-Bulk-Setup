@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Scenario Editor: Bulk Setup</name>
+  <packageId>Lilly.ScenarioEditorBulkSetup</packageId>
+  <author>Lilly</author>
+  <url>https://github.com/RimWorldLilly/Scenario-Editor-Bulk-Setup</url>
+  <modIconPath>Lilly_64</modIconPath>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+    <li>
+      <packageId>Lilly.Framework</packageId>
+      <displayName>Lilly Framework</displayName>
+      <downloadUrl>https://github.com/RimWorldLilly/Lilly-Framework</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Lilly.Framework</li>
+  </loadAfter>
+  <description><![CDATA[
+[한국어]
+RimWorld 1.7 시나리오 편집기에서 시작 아이템, 맵 생성 아이템, 시작 동물, 시작 연구, 사건, 퀘스트를 모드와 카테고리별로 검색하고 일괄 등록합니다. Lilly Framework의 공통 3열 모드 / 카테고리 / 항목 선택 UI를 사용합니다. 시작 아이템과 맵 생성 아이템은 항목별 수량 및 표시된 선택 항목에 대한 일괄 스택 수량을 지원하며 각 ThingDef의 stackLimit을 넘지 않습니다. 맵 아이템 배치 위치, 사건 생성/비활성화, 퀘스트 생성/비활성화를 선택할 수 있습니다. 기존 Scenario Part 저장 구조를 유지하고 사용 제한 및 Part 호환성을 검사합니다.
+
+[English]
+Browse and bulk-register starting items, map loot, starting animals, starting research, incidents, and quests by source mod and category in the RimWorld 1.7 Scenario Editor. Uses Lilly Framework's shared three-column mod / category / item picker. Starting Items and Map Loot support per-entry counts and a global stack count applied only to visible selected entries, clamped to each ThingDef's stackLimit. Choose map placement, incident create/disable, and quest create/disable modes. The mod keeps native Scenario Part serialization and checks use limits and part compatibility.
+
+More details:
+한국어: https://github.com/RimWorldLilly/Scenario-Editor-Bulk-Setup/blob/main/README.ko.md
+English: https://github.com/RimWorldLilly/Scenario-Editor-Bulk-Setup/blob/main/README.en.md
+
+Source code:
+https://github.com/RimWorldLilly/Scenario-Editor-Bulk-Setup
+
+License: GNU General Public License v3.0 only (GPL-3.0-only). See LICENSE.
+]]></description>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.2</modVersion>
+</ModMetaData>
