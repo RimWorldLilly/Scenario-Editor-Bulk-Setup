@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Lilly.Framework.Core;
+using UnityEngine;
 using Verse;
 
 namespace Lilly.ScenarioEditorBulkSetup
