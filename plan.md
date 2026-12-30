@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Status | [~] Initial implementation |
+| Status | [~] Implementation and Release build complete; in-game validation pending |
 | Updated | 2026-12-30 |
 | Repository | https://github.com/RimWorldLilly/Scenario-Editor-Bulk-Setup |
 | Main branch | main |
@@ -74,13 +74,14 @@ Confirmed source members were inspected in RimWorldLib's RimWorld 1.7 Assembly-C
 | TASK-03 | Implement six Framework-backed selection tabs. | [~] |
 | TASK-04 | Implement quantity and visible-scope global stack count. | [~] |
 | TASK-05 | Implement Scenario Part creation and compatibility checks. | [~] |
-| TASK-06 | Release CI build and inspect generated DLL. | [ ] |
+| TASK-06 | Release CI build and inspect generated DLL. | [x] |
 | TASK-07 | Test in RimWorld 1.7 including filters, maxUses, coexistence, and save/load. | [ ] |
 
 ## 7. Test plan
 
 | ID | Test | Expected result | Status |
 |---|---|---|---|
+| TEST-00 | GitHub Actions Release compilation. | DLL produced with 0 compiler warnings and 0 errors. | [x] | https://github.com/RimWorldLilly/Scenario-Editor-Bulk-Setup/actions/runs/52736396202
 | TEST-01 | Open Add Part menu. | Bulk Setup appears and all vanilla Add Part options remain. | [ ] |
 | TEST-02 | Switch all six tabs. | Correct source Def types and categories are shown. | [ ] |
 | TEST-03 | Search, switch mod/category, change status filter. | Selection state is retained. | [ ] |
@@ -110,6 +111,6 @@ Confirmed source members were inspected in RimWorldLib's RimWorld 1.7 Assembly-C
 
 **Implementation:** initial implementation added in this commit; exact compilation and game testing still pending.
 
-**Build:** not yet verified.
+**Build:** successful. GitHub Actions Release build generated and committed `Assemblies/Lilly.ScenarioEditorBulkSetup.dll` with 0 warnings and 0 errors.
 
 **Game execution:** not yet tested.

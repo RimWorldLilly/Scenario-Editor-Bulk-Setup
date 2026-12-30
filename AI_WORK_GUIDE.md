@@ -65,7 +65,7 @@ API details: https://github.com/RimWorldLilly/Lilly-Framework/blob/main/Skills/c
 ## Validation status
 
 - Source/API investigation: completed for the integration members listed above.
-- Release build: not yet verified.
+- Release build: successful via GitHub Actions run https://github.com/RimWorldLilly/Scenario-Editor-Bulk-Setup/actions/runs/52736396202 (0 warnings, 0 errors; DLL committed to Assemblies).
 - RimWorld launch and menu integration: not yet verified.
 - Six-tab UI interaction and save/load: not yet verified.
 - Cross-mod compatibility: not yet verified.

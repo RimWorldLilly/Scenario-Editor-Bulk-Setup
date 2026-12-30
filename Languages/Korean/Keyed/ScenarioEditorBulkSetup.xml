@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <SEBS_Title>시나리오 편집기 일괄 설정</SEBS_Title>
   <SEBS_OpenBulkSetup>일괄 설정</SEBS_OpenBulkSetup>
   <SEBS_NoScenario>현재 편집 중인 시나리오가 없습니다.</SEBS_NoScenario>
   <SEBS_TabStartingItems>시작 아이템</SEBS_TabStartingItems>

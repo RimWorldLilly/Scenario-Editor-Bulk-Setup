@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <SEBS_Title>Scenario Editor: Bulk Setup</SEBS_Title>
   <SEBS_OpenBulkSetup>Bulk setup</SEBS_OpenBulkSetup>
   <SEBS_NoScenario>No scenario is currently being edited.</SEBS_NoScenario>
   <SEBS_TabStartingItems>Starting items</SEBS_TabStartingItems>

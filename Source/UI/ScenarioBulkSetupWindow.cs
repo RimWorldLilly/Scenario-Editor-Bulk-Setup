@@ -43,6 +43,20 @@ namespace Lilly.ScenarioEditorBulkSetup
     {
         public List<ModCategoryTreeItem<Def>> Items = new List<ModCategoryTreeItem<Def>>();
         public List<ModCategoryTreeNode> Categories = new List<ModCategoryTreeNode>();
+        public Dictionary<string, ModCategoryTreeItem<Def>> ItemLookup =
+            new Dictionary<string, ModCategoryTreeItem<Def>>(StringComparer.Ordinal);
+        public Dictionary<string, ModCategoryTreeNode> CategoryLookup =
+            new Dictionary<string, ModCategoryTreeNode>(StringComparer.Ordinal);
+
+        public void BuildLookups()
+        {
+            ItemLookup = Items
+                .GroupBy(item => item.Key, StringComparer.Ordinal)
+                .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+            CategoryLookup = Categories
+                .GroupBy(node => node.Key, StringComparer.Ordinal)
+                .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+        }
     }
 
     internal sealed class ScenarioBulkSetupWindow : Window
@@ -99,9 +113,12 @@ namespace Lilly.ScenarioEditorBulkSetup
         public ScenarioBulkSetupWindow(Scenario scenario)
         {
             this.scenario = scenario;
+            optionalTitle = "SEBS_Title".Translate().ToString();
             doCloseX = true;
             closeOnClickedOutside = false;
+            absorbInputAroundWindow = true;
             resizeable = true;
+            draggable = true;
 
             foreach (ScenarioBulkTab tab in Enum.GetValues(typeof(ScenarioBulkTab)))
             {
@@ -321,9 +338,8 @@ namespace Lilly.ScenarioEditorBulkSetup
         {
             Widgets.DrawBoxSolid(new Rect(rect.x, rect.y, rect.width, 1f), new Color(0.45f, 0.45f, 0.45f, 0.8f));
 
-            List<ModCategoryTreeItem<Def>> visible = GetVisibleItems(activeTab);
             HashSet<string> selected = selectedKeys[activeTab];
-            int visibleSelected = visible.Count(item => selected.Contains(item.Key));
+            int visibleSelected = CountVisibleSelected(activeTab);
             Widgets.Label(
                 new Rect(rect.x + 4f, rect.y + 9f, 190f, 28f),
                 "SEBS_SelectionSummary".Translate(visibleSelected, selected.Count));
@@ -588,6 +604,7 @@ namespace Lilly.ScenarioEditorBulkSetup
             if (!tabData.TryGetValue(tab, out ScenarioBulkTabData data))
             {
                 data = BuildTabData(tab);
+                data.BuildLookups();
                 tabData[tab] = data;
             }
 
@@ -773,15 +790,51 @@ namespace Lilly.ScenarioEditorBulkSetup
                 searchValues);
         }
 
+        private int CountVisibleSelected(ScenarioBulkTab tab)
+        {
+            ScenarioBulkTabData data = GetTabData(tab);
+            ModCategoryTreeState state = pickerStates[tab];
+            HashSet<string> selection = selectedKeys[tab];
+            if (selection.Count == 0 || state.StatusFilter == DefSelectionFilter.Unselected)
+                return 0;
+
+            string search = (state.SearchText ?? string.Empty).Trim();
+            int count = 0;
+            foreach (string key in selection)
+            {
+                if (!data.ItemLookup.TryGetValue(key, out ModCategoryTreeItem<Def> item))
+                    continue;
+                if (!string.IsNullOrWhiteSpace(search)
+                    && !MatchesItemSearch(item, search, data.CategoryLookup))
+                    continue;
+                if (state.SelectedModKey != ModCategoryTreeState.AllModsKey
+                    && item.ModKey != state.SelectedModKey)
+                    continue;
+
+                string selectedCategory = state.SelectedCategoryKey;
+                if (selectedCategory == ModCategoryTreeState.UncategorizedKey)
+                {
+                    if (item.CategoryKeys.Count != 0)
+                        continue;
+                }
+                else if (selectedCategory != ModCategoryTreeState.AllCategoriesKey
+                    && !IsInCategoryBranch(item, selectedCategory, data.CategoryLookup))
+                {
+                    continue;
+                }
+
+                count++;
+            }
+
+            return count;
+        }
+
         private List<ModCategoryTreeItem<Def>> GetVisibleItems(ScenarioBulkTab tab)
         {
             ScenarioBulkTabData data = GetTabData(tab);
             ModCategoryTreeState state = pickerStates[tab];
             HashSet<string> selection = selectedKeys[tab];
-
-            Dictionary<string, ModCategoryTreeNode> nodes = data.Categories
-                .GroupBy(node => node.Key, StringComparer.Ordinal)
-                .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+            Dictionary<string, ModCategoryTreeNode> nodes = data.CategoryLookup;
 
             string search = (state.SearchText ?? string.Empty).Trim();
             IEnumerable<ModCategoryTreeItem<Def>> query = data.Items;
