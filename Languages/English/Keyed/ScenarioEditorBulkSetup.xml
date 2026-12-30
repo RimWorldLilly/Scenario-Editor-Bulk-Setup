@@ -2,6 +2,13 @@
 <LanguageData>
   <SEBS_Title>Scenario Editor: Bulk Setup</SEBS_Title>
   <SEBS_OpenBulkSetup>Bulk setup</SEBS_OpenBulkSetup>
+  <SEBS_SelectThing>Select an item</SEBS_SelectThing>
+  <SEBS_SelectStuff>Select stuff</SEBS_SelectStuff>
+  <SEBS_SelectAnimal>Select an animal</SEBS_SelectAnimal>
+  <SEBS_RandomAnimal>Random animal</SEBS_RandomAnimal>
+  <SEBS_SelectResearch>Select research</SEBS_SelectResearch>
+  <SEBS_SelectIncident>Select an incident</SEBS_SelectIncident>
+  <SEBS_SelectQuest>Select a quest</SEBS_SelectQuest>
   <SEBS_NoScenario>No scenario is currently being edited.</SEBS_NoScenario>
   <SEBS_TabStartingItems>Starting items</SEBS_TabStartingItems>
   <SEBS_TabMapLoot>Map loot</SEBS_TabMapLoot>

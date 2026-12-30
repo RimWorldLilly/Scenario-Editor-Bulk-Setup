@@ -27,10 +27,10 @@
   </loadAfter>
   <description><![CDATA[
 [한국어]
-RimWorld 1.7 시나리오 편집기에서 시작 아이템, 맵 생성 아이템, 시작 동물, 시작 연구, 사건, 퀘스트를 모드와 카테고리별로 검색하고 일괄 등록합니다. Lilly Framework의 공통 3열 모드 / 카테고리 / 항목 선택 UI를 사용합니다. 시작 아이템과 맵 생성 아이템은 항목별 수량 및 표시된 선택 항목에 대한 일괄 스택 수량을 지원하며 각 ThingDef의 stackLimit을 넘지 않습니다. 맵 아이템 배치 위치, 사건 생성/비활성화, 퀘스트 생성/비활성화를 선택할 수 있습니다. 기존 Scenario Part 저장 구조를 유지하고 사용 제한 및 Part 호환성을 검사합니다.
+기존 시나리오 Part 안의 시작 아이템, 맵 생성 아이템, 동물, 연구, 사건, 퀘스트 선택창을 바닐라 FloatMenu 대신 검색 가능한 모드 / 카테고리 / 항목 3열 선택창으로 교체합니다. Lilly Framework의 공통 선택 UI를 사용하며 Add Part 메뉴의 별도 일괄 등록 창도 제공합니다. 시작 아이템과 맵 생성 아이템은 항목별 수량 및 표시된 선택 항목에 대한 일괄 스택 수량을 지원하며 각 ThingDef의 stackLimit을 넘지 않습니다. 맵 아이템 배치 위치, 사건 생성/비활성화, 퀘스트 생성/비활성화를 선택할 수 있습니다. 기존 Scenario Part 저장 구조를 유지하고 사용 제한 및 Part 호환성을 검사합니다.
 
 [English]
-Browse and bulk-register starting items, map loot, starting animals, starting research, incidents, and quests by source mod and category in the RimWorld 1.7 Scenario Editor. Uses Lilly Framework's shared three-column mod / category / item picker. Starting Items and Map Loot support per-entry counts and a global stack count applied only to visible selected entries, clamped to each ThingDef's stackLimit. Choose map placement, incident create/disable, and quest create/disable modes. The mod keeps native Scenario Part serialization and checks use limits and part compatibility.
+Replaces the vanilla floating-menu selectors inside existing Scenario Parts for starting items, map loot, starting animals, starting research, incidents, and quests with searchable, mod-grouped, category-aware selection windows. Uses Lilly Framework's shared three-column mod / category / item picker and keeps the existing Scenario Part edit controls. A separate batch-registration window is also available from Add Part. Starting Items and Map Loot support per-entry counts and a global stack count applied only to visible selected entries, clamped to each ThingDef's stackLimit. Choose map placement, incident create/disable, and quest create/disable modes. The mod keeps native Scenario Part serialization and checks use limits and part compatibility.
 
 More details:
 한국어: https://github.com/RimWorldLilly/Scenario-Editor-Bulk-Setup/blob/main/README.ko.md
@@ -41,5 +41,5 @@ https://github.com/RimWorldLilly/Scenario-Editor-Bulk-Setup
 
 License: GNU General Public License v3.0 only (GPL-3.0-only). See LICENSE.
 ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.5</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.6</modVersion>
 </ModMetaData>

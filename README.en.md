@@ -23,6 +23,10 @@ A RimWorld 1.7 mod for browsing and bulk-registering starting items, map loot, s
 
 The mod checks `ScenPartDef.maxUses` and part compatibility before adding entries. Rejected entries are skipped; existing scenario parts are not edited or removed.
 
+## Existing Scenario Part selectors
+
+Clicking the existing item, stuff, animal, research, incident, or quest buttons inside a Scenario Part now opens a searchable mod / category / item picker instead of the vanilla FloatMenu. Starting item and map loot rows retain their count, stuff, and quality controls. Random animal selection remains available. Research, incident, and quest navigation uses each Def's own game taxonomy.
+
 ## Dependencies
 
 - RimWorld 1.7

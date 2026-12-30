@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Status | [~] Implementation and Release build complete; in-game validation pending |
+| Status | [~] Existing Scenario Part picker integration added; new Release build and in-game validation pending |
 | Updated | 2026-12-30 |
 | Repository | https://github.com/RimWorldLilly/Scenario-Editor-Bulk-Setup |
 | Main branch | main |
@@ -71,7 +71,7 @@ Confirmed source members were inspected in RimWorldLib's RimWorld 1.7 Assembly-C
 |---|---|---|
 | TASK-01 | Create project metadata, plan, guides, license, icon, and build pipeline. | [~] |
 | TASK-02 | Add vanilla Add Part menu integration. | [~] |
-| TASK-03 | Implement six Framework-backed selection tabs. | [~] |
+| TASK-03 | Replace existing Scenario Part FloatMenu selectors with Framework-backed pickers. | [~] |
 | TASK-04 | Implement quantity and visible-scope global stack count. | [~] |
 | TASK-05 | Implement Scenario Part creation and compatibility checks. | [~] |
 | TASK-06 | Release CI build and inspect generated DLL. | [x] |
@@ -82,15 +82,15 @@ Confirmed source members were inspected in RimWorldLib's RimWorld 1.7 Assembly-C
 | ID | Test | Expected result | Status |
 |---|---|---|---|
 | TEST-00 | GitHub Actions Release compilation. | DLL produced with 0 compiler warnings and 0 errors. | [x] | https://github.com/RimWorldLilly/Scenario-Editor-Bulk-Setup/actions/runs/52736396202
-| TEST-01 | Open Add Part menu. | Bulk Setup appears and all vanilla Add Part options remain. | [ ] |
-| TEST-02 | Switch all six tabs. | Correct source Def types and categories are shown. | [ ] |
-| TEST-03 | Search, switch mod/category, change status filter. | Selection state is retained. | [ ] |
-| TEST-04 | Apply global stack count with hidden selections. | Only visible selected stackable entries change; hidden entries remain unchanged. | [ ] |
-| TEST-05 | Register Starting Items and Map Loot. | Native ThingCount fields and placement class are correct. | [ ] |
-| TEST-06 | Register Starting Animals, Research, Incidents, and Quests. | Native target Def fields are populated. | [ ] |
-| TEST-07 | Exceed maxUses or select incompatible entries. | Invalid additions are skipped without changing existing parts. | [ ] |
-| TEST-08 | Save and reload a scenario. | The game restores the registered native Scenario Parts. | [ ] |
-| TEST-09 | Large lists and small window sizes. | No overlapping controls, missing footer, or excessive frame cost. | [ ] |
+| TEST-01 | Click the existing starting-item, map-loot, animal, research, incident, and quest selectors. | Each opens the custom searchable picker instead of a vanilla FloatMenu. | [ ] |\n| TEST-02 | Open Add Part menu. | Bulk Setup appears and all vanilla Add Part options remain. | [ ] |
+| TEST-03 | Switch all six tabs. | Correct source Def types and categories are shown. | [ ] |
+| TEST-04 | Search, switch mod/category, change status filter. | Selection state is retained. | [ ] |
+| TEST-05 | Apply global stack count with hidden selections. | Only visible selected stackable entries change; hidden entries remain unchanged. | [ ] |
+| TEST-06 | Register Starting Items and Map Loot. | Native ThingCount fields and placement class are correct. | [ ] |
+| TEST-07 | Register Starting Animals, Research, Incidents, and Quests. | Native target Def fields are populated. | [ ] |
+| TEST-08 | Exceed maxUses or select incompatible entries. | Invalid additions are skipped without changing existing parts. | [ ] |
+| TEST-09 | Save and reload a scenario. | The game restores the registered native Scenario Parts. | [ ] |
+| TEST-10 | Large lists and small window sizes. | No overlapping controls, missing footer, or excessive frame cost. | [ ] |
 
 ## 8. Open items and risks
 
