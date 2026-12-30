@@ -7,11 +7,11 @@ A RimWorld 1.7 mod for browsing and bulk-registering starting items, map loot, s
 1. Open the Scenario Editor and choose **Add Part**.
 2. Open **Bulk setup** at the top of the menu.
 3. Select one of the six tabs: Starting Items, Map Loot, Starting Animals, Starting Research, Incidents, or Quests.
-4. Select a source mod in the left column, a category in the middle column, and entries in the right column using their checkboxes.
+4. Select a source mod in the left column and a category in the middle column. Entries in the right column are displayed as icon tiles.
 5. Entries are shown as an icon tile grid. Click a tile to select it and use its star to add or remove a favorite.
 6. Search, the All / Selected / Unselected filter, and Favorites only can narrow the list. Changing navigation filters does not clear selections.
 7. Starting Items and Map Loot provide per-entry counts. Enter a global stack count in the footer and choose **Apply to visible selected** to update only selected, stackable entries currently visible through the active search, favorites, mod, and category filters. Each value is clamped to that ThingDef's stackLimit.
-7. Choose **Register selected** to add only selected entries currently visible in the item list. Selections hidden by search or navigation filters remain selected and are not registered yet.
+8. Choose **Register selected** to add only selected entries currently visible in the item list. Selections hidden by search, favorite, or navigation filters remain selected and are not registered yet.
 
 ## Entry behavior
 
